@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Ensures the site scales perfectly on mobile screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        /* Importing cute, rounded fonts from Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Patrick+Hand&display=swap');
+        
+        body {
+            margin: 0; 
+            padding: 0;
+            background-color: #ffe6eb;
+            font-family: 'Fredoka', sans-serif;
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            min-height: 100vh; 
+            overflow: hidden; /* Prevents scrollbars */
+        }
+
+        .frame {
+            background: #fff0f3;
+            width: 95%; 
+            max-width: 900px; 
+            height: 85vh;
+            border: 4px solid #ffb3c6; 
+            border-radius: 20px;
+            position: relative; 
+            box-shadow: 0 10px 30px rgba(255, 179, 198, 0.4);
+            overflow: hidden; 
+            padding: 20px; 
+            box-sizing: border-box;
+        }
+
+        /* Logic for hiding/showing pages */
+        .screen {
+            display: none; 
+            width: 100%; 
+            height: 100%;
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center;
+            text-align: center; 
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        .screen.active { 
+            display: flex; 
+        }
+
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: scale(0.95); } 
+            to { opacity: 1; transform: scale(1); } 
+        }
+        
+        /* Navigation Button Styling */
+        .next-btn {
+            background: #ff99ac; 
+            color: white; 
+            border: none;
+            padding: 12px 24px; 
+            border-radius: 30px;
+            font-size: 1.2rem; 
+            cursor: pointer; 
+            font-family: inherit;
+            box-shadow: 0 4px 10px rgba(255, 153, 172, 0.5);
+            transition: transform 0.2s; 
+            position: absolute; 
+            bottom: 30px; 
+            right: 30px;
+        }
+        .next-btn:active { 
+            transform: scale(0.95); 
+        }
+
+        /* Typography and Specific Elements */
+        .title { 
+            color: #d6336c; 
+            font-size: 2.5rem; 
+            margin-bottom: 20px; 
+        }
+        
+        /* Page 3: Photo & Message */
+        .photo-circle {
+            width: 220px; 
+            height: 220px; 
+            border-radius: 50%;
+            border: 8px solid #ffb3c6; 
+            overflow: hidden; 
+            margin: 20px auto;
+            box-shadow: 0 4px 15px rgba(255, 179, 198, 0.6);
+        }
+        .photo-circle img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
+        .message-box {
+            background: white; 
+            padding: 15px 25px; 
+            border-radius: 20px;
+            border: 2px dashed #ffb3c6; 
+            color: #a63a50; 
+            max-width: 80%; 
+            margin: 10px auto;
+            font-size: 1.1rem;
+        }
+
+        /* Page 4: Letter Page */
+        .letter-text {
+            font-family: 'Patrick Hand', cursive; 
+            font-size: 1.4rem;
+            color: #5c2a35; 
+            text-align: left; 
+            background: white;
+            padding: 30px; 
+            border-radius: 15px; 
+            width: 85%; 
+            max-height: 60%;
+            overflow-y: auto; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            line-height: 1.6;
+        }
+
+        /* Page 5: QR Page */
+        .qr-box {
+            background: white; 
+            padding: 15px; 
+            border-radius: 20px;
+            border: 4px solid #ffb3c6; 
+            margin: 20px;
+        }
+        .qr-box img { 
+            width: 180px; 
+            height: 180px; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="frame">
+        
+        <!-- Page 1: The Envelope -->
+        <div class="screen active" id="page1">
+            <h2 class="title" style="font-size: 2rem;">"hey baby, i made something for you"</h2>
+            <!-- CSS Emoji used as the button for simplicity -->
+            <div style="font-size: 6rem; cursor: pointer; transition: transform 0.2s;" onclick="nextPage('page1', 'page2')" onmousedown="this.style.transform='scale(0.9)'" onmouseup="this.style.transform='scale(1)'">
+                💌
+            </div>
+            <p style="color: #d6336c; font-weight: 600;">Tap to open</p>
+        </div>
+
+        <!-- Page 2: Monthsary Greeting -->
+        <div class="screen" id="page2">
+            <h1 class="title">Happy Monthsary Baby!</h1>
+            <div style="font-size: 6rem;">💕</div>
+            <button class="next-btn" onclick="nextPage('page2', 'page3')">Click me 🐱</button>
+        </div>
+
+        <!-- Page 3: Couple Photo & Quote -->
+        <div class="screen" id="page3">
+            <h1 class="title">Love you FOREVER</h1>
+            <div class="photo-circle">
+                <!-- IMPORTANT: Replace the 'src' link below with the URL of your couple photo -->
+                <img src="https://via.placeholder.com/220x220/ffb3c6/ffffff?text=Add+Your+Photo" alt="Us">
+            </div>
+            <div class="message-box">
+                I am so grateful to be able to call you mine. I must be the luckiest person alive.
+            </div>
+            <button class="next-btn" onclick="nextPage('page3', 'page4')">To letter 🐱</button>
+        </div>
+
+        <!-- Page 4: Long Love Letter -->
+        <div class="screen" id="page4">
+            <h1 class="title" style="margin-bottom: 10px;">My letter to you</h1>
+            <div class="letter-text">
+                To my little princess,<br><br>
+                You have a heart too good for this awful world but that's okay because I promise to forever protect your little fragile heart. I just wish you could see how beautiful and deserving your soul is. I love how passionate you are with everything you do...<br><br>
+                My precious girl, watching your smile has never once failed to make me smile because you are my joy, my happiness and my peace. As a little boy, I always wondered who I was going to marry and start my own family with one day...<br><br>
+                I heart you. Always & Forever.
+            </div>
+            <button class="next-btn" onclick="nextPage('page4', 'page5')">Next 🐱</button>
+        </div>
+
+        <!-- Page 5: QR Code & Song Challenge -->
+        <div class="screen" id="page5">
+            <h1 class="title">Guess the song challenge</h1>
+            <div class="qr-box">
+                <!-- IMPORTANT: Replace the 'src' link below with the URL to your generated Spotify/YouTube QR code -->
+                <img src="https://via.placeholder.com/180x180/ffffff/ffb3c6?text=Insert+QR+Code" alt="Scan Me">
+            </div>
+            <p style="color: #d6336c; font-size: 1.3rem; font-weight: 600;">Hint:<br>"Will you be forever with me?"</p>
+            <button class="next-btn" onclick="nextPage('page5', 'page1')">Restart 🐱</button>
+        </div>
+
+    </div>
+
+    <!-- JavaScript to handle page transitions -->
+    <script>
+        function nextPage(currentId, nextId) {
+            // Remove the 'active' class from the current page to hide it
+            document.getElementById(currentId).classList.remove('active');
+            // Add the 'active' class to the next page to show it with the animation
+            document.getElementById(nextId).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
